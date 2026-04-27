@@ -1,0 +1,169 @@
+/*
+
+Tailwind CSS :-                                                                 https://tailwindcss.com/docs/installation/play-cdn
+        "Rapidly build mordern websites without ever loaving your HTML"
+        "Utility-first" means the framework's main focus is on providing utility classes.
+
+
+        TAILWIND-CSS            ->              index.html      
+
+        Here, we have used CDN link to use Tailwind CSS. But for deployment we should'nt use this. Instead we should use CLI.
+
+        npm install tailwindcss @tailwindcss/postcss postcss
+        npm i vite
+        npx tailwindcss-cli@latest init -p
+        npm install -D tailwindcss postcss autoprefixer
+
+
+        inside tailwind.config.js   ->      Add         content: ["*"],
+
+        inside package.json         ->      Add         "scripts": {
+                                                                "start": "vite"
+                                                        },
+
+        style.csss                  ->      Add         @import "tailwindcss";
+                                                        @tailwind base;
+                                                        @tailwind components;
+                                                        @tailwind utilities;
+
+        Also link css file with html file.
+
+        npm install -D @tailwindcss/postcss
+        npm run start 
+
+
+
+Typography & sizing :-                                                              https://tailwindcss.com/docs/font-family
+        Typography ->       relates to font related things.
+
+        NOTE :- To give styling for h1, h2, h3 we need to provide the classes there is no default styling applied if we start to use Tailwindcss
+
+
+        Sizing ->           this is use to give height, width to <div>              https://tailwindcss.com/docs/width
+
+
+
+Color :- 
+        1. text-color                                                               https://tailwindcss.com/docs/color
+        2. background-color                                                         https://tailwindcss.com/docs/background-color
+
+
+Spacing :- 
+        1. margin                                                                   https://tailwindcss.com/docs/margin
+                ml-4                margin-left
+                mt-4                margin-top
+                mr-4                margin-right
+                mb-4                margin-bottom
+
+                m-4                 margin from all sides
+
+                mx-4                margin from x-axis                      together left & right
+                my-4                margin from y-axis                      together top & bottom
+
+        Also note that we can give them in -ve too                  -ml-4 ... so this will go outside the screen
+
+
+
+        2. padding                                                                  https://tailwindcss.com/docs/padding
+                p-4                 padding from all sides
+
+                pt-4                padding-top
+                pb-4                padding-bottom
+                pr-4                padding-right
+                pl-4                padding-left
+                
+                px-4                padding from x-axis
+                py-4                padding from y-axis
+
+
+
+Border-radius :- 
+            rounded-xl
+            rounded-tl-lg
+            rounded-full
+            
+            border-4                    ->              providing border to div             4 = 1rem 
+
+            border-emerald-600          ->              giving color to border
+
+
+
+NOTE :- Any thing in this, if we want to give in 'px', then we need to use []
+            e.g. :-  h-[200px]
+                     h-[50vh]
+                     h-[50rem]
+
+
+
+BreakPoints :-                                                                          https://tailwindcss.com/docs/responsive-design#using-custom-breakpoints
+        To resize the screen size of the page. To make it more responsive.
+
+        sm              ->              640px
+        md              ->              768px
+        lg              ->              1024px
+        xl              ->              1280px
+        2xl             ->              1536px
+
+
+
+Apply Directive :- 
+        Use @apply to inline any existing utility classes into your own custom CSS.
+
+        e.g. :- 
+            We have 3 <div> inside which we have repetative styling, so to reduce this we use @apply
+
+            In style.css, we make new 
+            .box {
+                @apply bg-pink-500 w-1/2 h-20 text-white pt-6 pl-6 ml-12;            -> apfter @apply the rest portion is repeating one. 
+            }
+            
+            And in index.html just add the name of class        i.e. box
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+*/

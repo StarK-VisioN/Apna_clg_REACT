@@ -1,0 +1,61 @@
+/*
+
+Activity Tailwind :- 
+
+    Baics Setup :- 
+                1. cd .\Tailwind-Activity\
+                2. npm install tailwindcss @tailwindcss/postcss postcss
+                3. npm i vite
+                4. npx tailwindcss-cli@latest init -p
+                5. npm install -D tailwindcss postcss autoprefixer
+                6. npm install -D @tailwindcss/postcss
+                7. npm run start
+
+        package.json :- 
+                "scripts": {
+                    "start": "vite"
+                },
+
+        postcss.config.js :- 
+                module.exports = {
+                    plugins: [
+                        require('@tailwindcss/postcss'),
+                        require('autoprefixer'),
+                    ],
+                };
+
+        tailwind.config.js :- 
+                content: ["*"],
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+*/

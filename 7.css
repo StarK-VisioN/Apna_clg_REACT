@@ -1,0 +1,106 @@
+/*
+MAJOR PROJECT REACT 
+                Create new Project                  MATERIAL UI
+
+Material UI :-                                                                  https://mui.com/material-ui/getting-started/
+    Library of React UI components.
+
+    To use them few packages need to install :- 
+        npm install @mui/material @emotion/react @emotion/styled
+        npm install @mui/material @mui/styled-engine-sc styled-components
+        npm install @fontsource/roboto
+        npm install @mui/icons-material
+
+    And to use them we first need to import the component & then pass values to elements :-            App.jsx    
+    
+    
+
+Building a Whether Widget Project.
+
+                    CREATE NEW PROJECT                  Whether-APP
+
+
+    https://openweathermap.org/current#name
+
+
+    Flow of this project ->         App
+
+                                WhetherApp
+
+                        SearchBox       InfoBox
+
+
+                        App
+                        └── WeatherApp
+                            ├── SearchBox
+                            └── InfoBox
+
+
+    The result thrown by SearchBox will be passed to WhetherApp through some 'state variable' & then by this state variable will pass them as a prop
+    to InfoBox.  Then InfoBox will try to display this prop as output.
+
+    1. SearchBox allows the user to input a location or query.
+    2. The result (e.g., a city name) from SearchBox is passed up to WeatherApp using a state update function.
+    3. WeatherApp stores this result in a state variable, which is then passed down as a prop to InfoBox.
+    4. InfoBox uses this prop to fetch and display weather information for the selected location.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+*/

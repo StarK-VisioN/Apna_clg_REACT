@@ -1,0 +1,233 @@
+/*                                                                                          https://react.dev/
+
+REACT :- 
+        JS library for creating UI.     -> Common UI elements -> navbar, footer, cards, buttons, etc., are built using components.
+
+        These component can be reusable like functions()
+        Component is a piece of re-usable code.
+
+        Functions are   -> called
+        Components are  -> render
+
+        React code is in form of Components.
+
+        Building the component once & reusing it.
+
+    JSX :- 
+        JavaScript Extension Syntax.
+        Writing HTML inside JS.         Adding structure inside Logic
+
+
+Set up Local Environment :- 
+        Create-React-App v/s Vite                                                           https://vite.dev/
+
+        Steps :- 
+                npm create vite@latest
+                cd basic-react-app
+                npm install
+                npm run dev
+
+        To create new Project           ->              npm create vite
+
+
+        See App.jsx     -> combines HTML & CSS
+        soo  App.css     -> is used for styling it.
+
+        There are 3 main file -> 1. index.html
+                                 2. main.jsx
+                                 3. App.jsx
+
+        Basic flow ->
+                1. We have index.html file, which renders on our page & inside this we have 'root' component.
+
+                2. index.html treats main.jsx as a script &  main.jsx says inside root render App  & this App is component coming from App.jsx 
+
+
+
+        In Shot :- 
+
+                1. main.jsx imports the App component from App.jsx.
+
+                2. Then, main.jsx tells React to render <App /> inside the root div.
+
+                3. That root div is found in index.html.
+
+
+
+Our 1st component :- 
+        Component is a reusable & independent piece of code.
+
+        1. Creating a component :- 
+                function Title() {
+                        return <h1>Hello World!</h1>
+                }
+
+        2. Rendering a component :- 
+                <Title></Title>                 or                      <Title/>
+
+
+        e.g. :- 
+                import './App.css'                                                    
+
+                function Title() {                                                    // Component -> Title()
+                        return <h1>I am the title!</h1>
+                }
+
+                function Description() {
+                        return <h3>I am the description</h3>
+                }
+
+                function App() {                                                       // this is our App function
+                        return ( 
+                                <div>
+                                        <Title/>                        
+                                        <Description/>                                  
+                                        <Title/>
+                                        <Description/>                                  
+                                </div>
+                        );
+                }
+                export default App;
+
+
+NOTE :- For each new component we make seperate file with the same name. & perform               import export
+
+
+
+Writing Markup in JSX (Rules) :- 
+        1. Reutrn a single root element :-  
+                        To return multiple elements from a component, wrap them with a single parent tag.
+                        e.g. :- you can use a <div>
+
+        2. Close all the tags :- 
+                        JSX requires tags to be explicitly closed: self-closing tags like <img> must become <img />, and wrapping tags like 
+                        <li>oranges must be written as <li>oranges</li>.
+
+        3. camelCase most of the things :- 
+                        e.g. :- component name must start with capital          App()
+                                                                                Title()
+                                                                                Description()
+
+
+
+React Fragment :- 
+        Fragments let you group a list of children without extra nodes to the DOM.                      App.jsx
+
+        return ( 
+                <div>                                           -> instead of using this extra <div> we simply do <>
+                        <Title/>                        
+                        <Description/>                                  
+                        <Title/>
+                        <Description/>                                          
+                </div>                                          ->                                               </>
+        );
+
+
+
+JSX with Curly Braces :-                                                                        https://react.dev/learn/javascript-in-jsx-with-curly-braces
+      e.g. :- 
+                Title.jsx :- 
+                  function Title() {                   
+                        let name = "niraj";                              
+                        return (
+                                <div>
+                                <p>2 * 2 = {2 * 2}</p>                                  this  { } will be treated as pure JS  
+                                <p>Hi, Im {name.toUppercase()}</p>                      Also can pass variable                                 
+                        </div>
+                        )
+                  }
+                  export default Title;     
+                  
+                  
+
+How to Structure our Components :- 
+        Basically breaking Components into small parts.
+
+        e.g. :- 
+                1. Product.jsx :- 
+                        function Product() {
+                                return (
+                                        <div>
+                                                <h1>Product Title</h1>
+                                                <h5>Product Description</h5>
+                                        </div>
+                                        )
+                        }
+                        export default Product;
+
+
+                2. ProductTab.jsx :- 
+                        import Product from "./Product.jsx";
+                        function ProductTab() {
+                                return (
+                                        <>
+                                                <Product/>
+                                                <Product/>
+                                                <Product/>
+                                        </>
+                                )
+                        }
+                        export default ProductTab;
+
+
+                3. App.jsx :- 
+                        import ProductTab from './ProductTab.jsx';
+                        function App() {                                                       // this is our App function
+                                return ( 
+                                        <>                                         
+                                                <ProductTab/>
+                                        </>
+                                );
+                        }
+
+
+
+
+Styling Components :- 
+        Styling for each file is dn in seperate files   ->
+                App             ->              App.css
+                Product         ->              Product.css
+                ProductTab      ->              ProductTab.css
+
+        e.g. :- 
+                1. making new file Product.css     -> adding style 
+
+                2. giving className in Product.jsx to <div>
+
+                3. importing Product.css in Product.jsx
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+*/

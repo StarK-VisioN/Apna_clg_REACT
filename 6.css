@@ -1,0 +1,150 @@
+/*
+
+Forms in React :-
+        The standard way with Forms is to use Controlled Components. SO we make React state to be the "single source of truth".
+
+        In HTML, form elements such as <input>, <textarea> & <select> typically maintain their own state and update it based on user input.
+        In React, mutable state us typically kept in the state property of components and only updated with setState().
+
+        In plain HTML, an <input> manages its own value.
+        But in React, we usually want React’s state to control the input’s value.
+        Controlled Component = input (or textarea, select, etc.) whose value comes from React state — not directly from the DOM.
+
+        🔵 Why do we do this?
+                Because then:
+                    1. We can control exactly what happens when the user types something.
+                    2. We can easily validate, modify, or submit the data from the form.
+                    3. React becomes the "single source of truth" — React knows everything.
+
+
+
+                CREATE NEW PROJECT                  ->                  forms
+
+
+form.jsx 
+
+NOTE :- For each input we assosiate a new State variable
+        e.g. :- 
+                const [name, setName] = useState("");        // 1 state variable for name
+                const [email, setEmail] = useState("");       // 1 state variable for email
+                const [password, setPassword] = useState(""); // 1 state variable for password
+
+
+
+
+Handling Multiple Inputs :- 
+        We saw that for each input we need to create new state variable & function. So this makes code too bulky.
+        To handle this we will make Object that can store multiple States.
+
+        form.jsx
+
+
+
+Comments Form :- 
+        To create a form for comments we need Username, remark, and rating i.e 1-5
+
+        CommetForm.jsx
+
+
+
+Show Comments :- 
+        As the CommentForm is Submitted then data must go to Comment.jsx
+        So there are 2 approaches ->
+
+                1. Comment will be subComponent of CommentForm :-
+
+                        If Comment is a child of CommentForm,
+                        Then when you submit a new comment, you pass data through props.
+                        But props are one-time, and you can't maintain multiple comments easily.
+                        You'd need a big restructuring or store all comments inside CommentForm itself, which is not ideal.
+                        So → not good for multiple comments.
+
+
+                2. CommentForm  will be subComponent fo Comment :- 
+
+                        CommentForm is a child of Comment.
+                        Comment is the parent which maintains the full list of comments in its own state.
+                        CommentForm only sends the new comment upward (using a function passed by Comment).
+                        This is called lifting state up (correct!).
+                        Then Comment can map over all comments and render them one-by-one.
+
+                        So will make a function inside Comment.jsx & which will get invoke in CommentForm.jsx
+
+
+
+Validations :-                                                                                                          https://formik.org/docs/tutorial
+        in Forms we use new package                     i.e. Formik
+
+                                                        npm i formik
+
+
+
+useEffect() :- 
+        2nd type of Hook.
+        The effect Hook lets you perform side effects in function components.
+
+        Data fetching, setting up a subscription, and manually changing the DOM in React components are all exmples of side effects.
+
+        To perform this we will create new file                 Counter.jsx
+
+        userEffect(setUp, dependencies?)               here, setUp -> function that we pass here!
+                                                        &    dependencies -> state variables
+
+                This dependency is used where we want that only on this component itself the function should work not on others!
+        e.g. :- In Counter.jsx ->
+                        We want that setUp function should work only on countx not on county, So we will pass dependency here as [countx]
+
+        But for this also we have 2 methods :- 
+                1. pass array with some values [countx, county];
+
+                2. pass empty array with no values in it [];    ->    function should work for 1st render, & not for further re-renders
+
+
+
+RealLife use cases of UseEffect() :- 
+        API Calls - Asynchronous Operations.
+
+        To perform this will create new file                                    Joker.jsx
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+*/

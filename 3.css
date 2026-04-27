@@ -1,0 +1,256 @@
+/*
+
+Event in React :- 
+        
+        1. Handling Click Events :- 
+
+        Steps :-
+
+            1. Create new file      Button.jsx :- 
+
+                function printHello() {
+                    console.log("Hello!");
+                }
+                function printBye() {
+                    console.log("Bye!");
+                }
+                export default function Button() {
+                    return(
+                        <div>
+                            <button onClick={printHello} > Click me! </button>
+                            <p onClick={printBye} > This is to test a demo of on click event </p>
+                        </div>
+                    )
+                }
+
+
+            2. Import Button file in         App.jsx
+
+                import Button from './Button.jsx';
+                function App() {                                                      
+                    return (
+                        <>
+                            <Button />
+                        </>
+                    )
+
+
+
+
+Handling Non-Click Events :- 
+        1. Button.jsx :- 
+                        <p onMouseOver={printBye}>Hover me please to see the effect!</p>
+                        <button onDoubleClick={handleDblClick}>Double click me!</button>
+
+
+
+Event Object :- 
+        We can access the Event Object in Handler.
+        Event Object contains information of each activity.
+
+        Steps :- 
+            1. Make new file            Form.jsx
+
+                        function handleFormSubmit(event) {
+                            event.preventDefault();                             -> if we submit the form then, to prevent other defaults we use this.
+                            console.log("Form was submitted!");
+                        }
+                        export default function Form() {
+                            return (
+                                <form onSubmit={handleFormSubmit}>                          -> on forms we apply the function.
+                                    <input type="text" placeholder="write something"/>
+                                    <button>Submit</button>
+                                </form>
+                            )
+                        }
+
+            2. import       Form.jsx    in      App.jsx
+
+
+
+
+
+
+** IMPORTANT ** 
+State in React :- 
+        The state is a built-in React object that is used to contain data or inforamtion about the component. A component's state can change over 
+        time; whatever it changes, the component re-renders.
+
+
+        There are 3 fundamental pillars in React :- 
+            1. Component
+            2. Props     2.1 Events     e.g. onClick, preventDefault, onMouseOver, onDoubleClick
+            3. State
+
+
+        Make new Project 
+            Basic SetUp :-                                                          React-State 
+                1. cd ..
+                2. npm create vite
+                3. give name for the project
+                4. cd project_name
+                5. npm install
+                6. npm run dev
+
+
+Hooks :- 
+        Hooks were a new addition in React 16.8
+        They let you use state & other React features without writing a class ...as now we use funtions.
+        There are 15 hooks in React.
+
+        1. useState() :- 
+                useState is a React Hook that lets you add a state variable to your component.
+
+                State variables are those in which some change comes then React component should re-render to make changes in UI
+
+
+    Why to use States and Hooks :-                                                                  Counter.jsx
+        e.g. :- 
+                    let count = 0;
+                    function increaseCount() {
+                        count +=1;
+                        console.log(count);
+                    }
+                    return (
+                        <div>
+                            <h3>count = {count}</h3>                                            -> this counter will not get updated ... so to make it updated we use State Variable & hooks
+                            <button onClick={increaseCount}>Increase count</button>
+                        </div>
+                    )
+
+
+    So to make Counter re-render and See output on screen, we use States & Hooks     -> 
+
+        So the 1st hook will use        useState()
+
+                        const [state, setState] = useState(initialState);
+
+        useState returns an array with exactly 2 values :- 
+            1. The current state. During the 2st render, it will match the initialState you have passed.
+            2. The set funtion that lets you updtae the state to a different value and trigger a re-render.
+
+                        import { useState } from "react";
+                        export default function Counter() {
+                            let [count, setCount] = useState(0);                initialState = 0            
+                            function increaseCount() {
+                                setCount(count + 1);                
+                            }
+                            return (
+                                <div>
+                                    <h3>count = {count}</h3>
+                                    <button onClick={increaseCount}>Increase count</button>
+                                </div>
+                            )
+                        }
+
+                Here, count      -> the current value of the state.
+                      setCount   -> the function used to update that state. & re-renders the component.
+
+                      useState	                ->                  A Hook
+                      count	                    ->                  State variable
+                      setCount	                ->                  Function to update state
+                      
+            
+
+
+Activity: Create LikeButton                                                                     LikeBtn.jsx
+
+                        import { useState } from "react";
+                        export default function LikeBtn() {
+                            let [isLiked, setIsLiked] = useState(false);                        -> isLike = false
+                            let [clicks, setClicks] = useState(0);                              
+
+                            let toggleLike = () => {
+                                setIsLiked(!isLiked);                                           -> if we clicked on it .... true    i.e. (!false) = true
+                                setClicks(clicks + 1);
+                            }
+
+                            let likeStyle = {color: "red"};
+
+                            return (
+                                <div>
+                                    <p>Clicks = {clicks}</p>
+                                    <p onClick={toggleLike}>
+                                        {isLiked ? <i className="fa-solid fa-heart" style={likeStyle}></i> : <i className="fa-regular fa-heart"></i>}
+                                    </p>
+                                </div>
+                            )
+                        }
+
+
+
+
+Closure :- 
+        A closure is a feature in JS where an inner function has access to the outer (enclosing) funtion's variable.
+
+        e.g. :- 
+                function outer() {
+                    let b = 10;
+                    function inner() {
+                        let a = 20;
+                        console.log(a+b);                       so, 'b' can be accessable here!  ->     Due to Closure
+                    }
+                }
+
+
+
+Re-render: How it works ?
+        The useState Hook do not initialize again and again, only the component is re-rendered! with its return call.
+
+
+
+Callback in Updater Function 
+        How to change state when it depends on the current Value.
+        e.g. :-                                                                                  Counter.jsx
+            Instead on using ->             setCount(count + 1);
+
+            Will use functions with callbacks ->
+                                            setCount((currentValue) => {
+                                                return currentValue +1;
+                                            })
+                                            setCount((currentValue) => {
+                                                return currentValue +1;
+                                            })
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+*/

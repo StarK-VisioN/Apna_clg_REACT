@@ -1,0 +1,240 @@
+/*
+
+Lottry Game :- 
+    1. We are given Lottery tickets with a 3 digit number.
+    2. The number is generated randomlly
+    3. If the sum of all digits is 15, we win the lottry & get the price.
+
+
+Steps :- 
+    1. will make a component of ticket 
+    2. Added Styling to Ticket
+    3. Setup with 3 random numbers
+    4. poositioned them inside ticket.
+
+    5. Most IMP :- 
+            Whether the sum of 3 digit is 15 ???
+
+                        let isWinning = sum(ticket) === 15;
+                        <h3>{isWinning && "congratulations you win!"}</h3>
+
+
+    Final code :- 
+            import { useState } from "react"
+            import "./ticket.css";
+            import {generateTicket,sum} from "./helper";
+
+            export default function Ticket() {
+                let [ticket, setTicket] = useState(generateTicket(3));
+                let isWinning = sum(ticket) === 15;
+                let buyTicket=() => {
+                    setTicket(generateTicket(3));
+                }
+                return(
+                    <div>
+                        <div className="ticket">
+                            <span>{ticket[0]}</span> &nbsp;&nbsp;&nbsp;
+                            <span>{ticket[1]}</span> &nbsp;&nbsp;&nbsp;
+                            <span>{ticket[2]}</span>
+                        </div>
+                        <br />
+                        <button onClick={buyTicket}>Bye New Ticket</button>
+                        <h3>{isWinning && "congratulations you win!"}</h3>
+                    </div>
+                )
+            }
+
+    Helper.js :- 
+            function generateTicket(n) {
+                let arr = new Array(n);
+                for(let i=0; i<n; i++) {
+                    arr[i] = Math.floor(Math.random()*10);
+                }
+                return arr;
+            }
+            function sum(arr) {
+                return arr.reduce((sum, value) => 
+                    sum + value,                                               // return sum
+                    0                                                          // otherwise start from 0
+                );
+            }
+            export {generateTicket, sum} ;
+
+
+NOTE :- 
+        In Components always try to deside what will be its ->  1. props
+                                                                2. state
+                                                                3. events
+
+
+Changes to Lottry Game :- 
+        1. Make the Lottery tickets of N digit Number.  i.e. we are currently taking 3 digit number...so instead will take N digit
+
+        2. The Winning Sum could be any fessible number    i.e. sum can be = 25, or 44, etc...as now we are taking sum = 15 !
+
+        Our WorkFlow :- 
+                                    App
+
+                                    Lottery (Game)
+
+                                    Ticket
+
+                    Inside ticket we will have 3 components   ->    Ticket no.0
+                                                                    Ticket no.1
+                                                                    Ticket no.2
+    
+    Steps :- 
+        1] we are going to design our 2 Components :- 
+            1. TicketNumber ->                                      Starting building components from GroundLevel. i.e. TicketNumber
+                            Props: number
+                            State: none
+                            Event: none
+
+                            import "./TicketNum.css"
+                            export default function TicketNum({num}) {          // porp used is     -> num
+                                return (
+                                    <span className="TicketNum"> 
+                                        {num}
+                                    </span>
+                                )
+                            }
+
+
+            2. Ticket       ->
+                            Props: ticket[] of size n
+                            State: none
+                            Event: none
+
+                            import TicketNum from "./TicketNum"
+                            import "./Ticket.css";
+                            export default function Ticket({ticket}) {          // prop used here is ticket[] of size n
+                                return(
+                                    <div className="Ticket">
+                                        <p>Ticket</p>
+                                        {ticket.map((num, idx) => (             // applying .map() on array ..i.e. ticket
+                                            <TicketNum num={num} key={idx}/>    // this num is coming in array from App.jsx where in ticket[] we passed values as 0,1,2
+                                        ))}
+                                    </div>
+                                )
+                            }
+
+
+            3. Lottery      ->  
+                            Props: n, winningSum        -> n is Size of ticket ... passed by App.jsx
+                            State: ticket[]             -> going to b filled with generating Random Numbers
+                            Event: buyTicket()
+
+
+                            import { useState } from "react"
+                            import {generateTicket,sum} from "./helper";
+                            import Ticket from "./ticket";
+                            export default function Lottery({n=3, winningSum=15}) {
+                                let [ticket, setTicket] = useState(generateTicket(n));
+                                let isWinning = sum(ticket) === winningSum;
+
+                                let buyTicket=() => {
+                                    setTicket(generateTicket(n));
+                                }
+                                return(
+                                    <div>
+                                        <h1>Lottry Game!</h1>
+                                        <Ticket ticket={ticket}/>
+                                        <br />
+                                        <button onClick={buyTicket}>Bye New Ticket</button>
+                                        <h3>{isWinning && "congratulations you win!"}</h3>
+                                    </div>
+                                )
+                            }
+
+
+            4. Importing all Components in App.jsx
+
+                            import Lottery from './lottery'
+                            import './App.css'
+                            function App() {
+                            return (
+                                <>
+                                <Lottery />
+                                </>
+                               )
+                            }
+                            export default App
+
+
+
+Function as Props :- 
+        JS function are 1st Class Objects. 
+        This means they can be passed to a function as arguments, returned from it & assigned to a variable.
+
+        Till now we saw, We can pass String,
+                                     numbers,
+                                     Arrays,
+                                     Objects        In props
+
+        But now will see how to pass        Funtions()      in props.
+
+        1. App.jsx :- 
+                        import Lottery from './lottery'
+                        import './App.css'
+                        import { sum } from './helper';
+                        function App() {
+                        let winCondition = (ticket) => {
+                            // return sum(ticket) === 15;
+                            // return ticket.every((num) => num === ticket[0]);      // every element must be equal to 1st number of the array. e.g. 0 0 0
+                            return ticket[0] === 0;
+                        }
+                        return (
+                            <>
+                            <Lottery n={3} winCondition= {winCondition}/>            passing function in prop, which we can execute in lottery.jsx
+                            </>
+                            )
+                        }
+                        export default App
+  
+        2. Lottery.jsx :- 
+                            export default function Lottery({n=3, winCondition}) {          // passing prop as function from App.jsx
+                                let [ticket, setTicket] = useState(generateTicket(n));
+                                let isWinning = winCondition(ticket);   
+            
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+*/

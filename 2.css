@@ -1,0 +1,236 @@
+/*
+
+React Props 
+        See, till now we create same component with same content in it.
+        So using 'Props' we can create components with different contents.
+
+        Props are the information that you pass to a JSX tag.
+
+        e.g. :- 
+            1. ProductTab.jsx :- 
+                <>
+                    <Product title="Phone" price={30000}/>                         passing props i.e. title, price
+                    <Product title="Laptop" price={40000}/>
+                    <Product title="Pen" price={10}/>
+                </>
+
+
+            2. Product.jsx :- 
+                function Product({title, price}) {                                  passing props as Object {}
+                    return (
+                        <div className="Product">
+                            <h1>{title}</h1>                                        using these objects to access data
+                            <h5>Price : {price}</h5>                    
+                        </div>
+                    )
+                }
+
+        In React, props are always passed from parent to child as an object.
+        e.g. :- 
+                Parent component:
+                            <Child name="Niraj" age={25} />
+
+                Child component: 
+                            const Child = (props) => {
+                                return (
+                                    <div>
+                                        <p>Name: {props.name}</p>
+                                        <p>Age: {props.age}</p>
+                                    </div>
+                                );
+                            };
+
+
+
+NOTE :-  We pass Numbers in { }                 e.g. { 30000 }
+
+
+
+Passing Arrays to Props :- 
+
+        1. ProductTab.jsx :- 
+                let f = ["hi-tech", "advance", "durable", "fast"];                       making array of Objects
+                    return (
+                        <>
+                            <Product title="Phone" price={30000} f={features}/>           passing array in {} assigned with 1 variable
+                            <Product title="Laptop" price={40000} f={features}/>
+                            <Product title="Pen" price={10} f={features}/>
+                        </>
+                    )
+
+        2. Product.jsx :- 
+                function Product({title, price, f }) {                                     passing the variable here to access data from array
+                    return (
+                        <div className="Product">
+                            <h1>{title}</h1>
+                            <h5>Price : {price}</h5>
+                            <h5>Features are : {f}</h5>   
+                        </div>
+                    )
+                }
+
+
+
+Rendering Arrays :- 
+        To access each element from the array, will use .map()
+
+        Product.jsx :- 
+            function Product({title, price, f}) {
+                let list = f.map((feature) => <li>{feature}</li>);       // on features arr will apply .map funtion & for each feature will provide <li>
+                return (
+                    <div className="Product">
+                        <h1>{title}</h1>
+                        <h5>Price : {price}</h5>
+                        <h5>Features are : {list}</h5>
+                    </div>
+                )
+            }
+
+
+
+Conditionals :- 
+        
+        Product.jsx :- 
+                    <div className="Product">
+                        <h1>{title}</h1>
+                        <h5>Price : {price}</h5>
+                        {price > 30000 ? <p>"Discount of 5%"</p> : null}                Using ternary operators
+                    </div>
+
+
+        Also we can write conditions in 2 ways :- 
+            1. {price > 30000 ? <p>"Discount of 5%"</p> : null} 
+
+            2. {price > 30000 && <p>"Discount of 5%"</p> }  
+
+
+
+Dynamic Component Styling :- 
+        Product.jsx :- 
+                let styles = {backgroundColor : price > 30000 ? "pink" : "black"}
+                return (
+                    <div className="Product" style={styles}>
+
+
+
+Activity :- 
+    Show a Hello Message to the user in different colors. Pass 2 values as props : userName & textColor.
+
+    e.g. :- 
+        1. msgBox.jsx :- 
+            export default function MsgBox({userName, textColor}) {
+                return (
+                    <h1 style = {{color: textColor }}> Hello, {userName}</h1>
+                )
+            }
+
+        2. App.jsx :- 
+            import MsgBox from './msgBox.jsx';
+            function App() {                                                       // this is our App function
+                return ( 
+                    <>                                         
+                        <MsgBox userName="niraj" textColor="yellow"/>
+                        <ProductTab/>
+                    </>
+                );
+            }
+            export default App
+
+
+
+
+
+Activity: Amazon Cards
+
+        Breaking the Components into parts :- 
+            1. there are 4 cards inside 1 page.
+            2. inside 1 card there is title, image, description & price
+            3. Start to make 1 individual component.
+
+
+        Steps :- 
+            1. App.jsx :- 
+                            import ProductTab from './ProductTab.jsx';
+                            <ProductTab/>
+
+
+            2. ProductTab.jsx :- 
+                        import Product from "./Product.jsx";
+                            <>
+                                <Product />
+                                <Product />
+                                <Product />
+                                <Product />
+                            </>
+                        export default ProductTab;
+
+
+            3. Product.jsx :- 
+                            import Price from "./Price.jsx";
+                            function Product({title, price, feature}) {
+                                return (
+                                    <div className="Product">
+                                        <p>Title</p>
+                                        <p>Description</p>
+                                        <Price />
+                                    </div>
+                                )
+                            }
+                            export default Product;
+
+
+            4. Price.jsx :- 
+                            export default function Price() {
+                                return (
+                                    <div>
+                                        <p>oldPrice</p>
+                                        <p>newPrice</p>
+                                    </div>
+                                )
+                            }
+
+
+        Inside ProductTab.jsx   ->      will give title for each Product Card           <Product title="Logitech MX Master"/>
+
+        Inside Product.jsx      ->      will pass {title} as an Obejct                  <h4> {title} </h4>
+
+        Inside Product.jsx      ->      will make 2 new arrays                          let oldPrice = ["12,495", "11,900", "1,599", "599"];
+                                                                                        let newPrice = ["8,999", "9,199", "899", "278"];
+
+        So to access these 
+        index_values            ->      will pass index_value in ProductTab.jsx         <Product title="Logitech MX Master" idx={0}/>
+
+        Inside Product.jsx      ->      will pass Props i.e. idx                        <Price oldPrice={oldPrice[idx]} newPrice={newPrice[idx]}/>
+
+        Inside Price.jsx        ->      will pass Props i.e. oldPrice, newPrice         <span>{oldPrice}</span>
+                                                                                        <span>{newPrice}</span>
+
+        Inside Product.jsx      ->      Adding discription                              let discription = ["", "", ""]
+                                                                                        <p> { description[idx] } </p>
+
+        Adding CSS for Cards    ->      ProductTab.jsx                                  styles { }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+*/

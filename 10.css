@@ -1,0 +1,217 @@
+/*
+
+REDUX & REDUX TOOL KIT                                                  https://redux.js.org/
+                                                                        https://redux-toolkit.js.org/introduction/getting-started
+
+    Redux :-
+        State Management Library for  JS Apps.
+        If in a code there are lot of State variables, so redux helps to amanage them and sortout them.
+        Redux is built for larger, more complex applications.
+        Redux Toolkit is the offical recommendation of writing Redex code.
+
+        Creates a central store to manage all 'states variable'.
+
+        Basically, if we have a component, inside which there are lots of small components. So to create them we need lot of nesting of state
+        variables. In react we store all these state variables in a common object of states.
+
+            e.g. :- state       ['a', 'b']
+                                isDone: true
+                                age: 18
+
+                Redux           { 'here will store all types of state variables we created' }
+
+                And simply with the name of object will access them in our component.
+
+        In react we can change the state values by setState() hook. But in Redux we     'reducers'
+
+        Reducers :- 
+            functions that are used to change states.
+            So there are 2 things we pass to this function,                 [state, action]
+
+            Here, action denotes ->         events                  i.e. event.preventDefault()
+            
+
+
+Understanding Terms :- 
+
+    1. Store :- A centralised store holds the whole state tree of your application.
+    
+    2. Reducers :- Functions that take the current state and an action as arguments, and return a new state result. In other words, 
+                    (state, action) => newState
+
+    3. Action :- it is a plain JavaScript object that has a type field. (like events)
+
+    4. Slice :- Collection of Redux reducer logic and actions for a single together in a single file.
+                        Bundle of reducers & actions.
+
+
+
+    Create new Folder               ->           Redux/    React-class
+
+    Install some package :- 
+        npm install @reduxjs/toolkit    
+        npm install react-redux
+
+    
+    Create a Redux Store
+            src/ app/ store.js
+
+
+    SetUp project 
+        1. Store :-    We need to design store that which states we are going to create and use!
+        
+        2. Action :-   Actions that we need to define, on that basis what events can occur on that basis we need to change states
+
+        3. Reducers :- functions that depends on actions.
+
+
+
+Todo App 
+
+    1. Designing the Store :- 
+        
+            todo    ->  id, task, isDone
+
+
+    2. Actions :- 
+
+            Add a Todo, 
+            Mark as Done,
+            Delete a Todo
+
+        For Adding todo ->
+            {
+                type: "Add_Todo",
+                payload: "write code"        
+            }
+
+
+    3. Reducers :- 
+
+            Redux Toolkit automatically generates action creators (fnxs that create action objects).
+
+            We make our reducers based on 'slice'
+            Means we have a page inside that we have a 2 components :- navbar, todolist
+            
+            Navbar reducers will be in seperate file,                   i.e. Navbar Slice       & this file contains state, actions
+            & TodoList reducers will be in seperate file,               i.e. TodoList Slice
+
+                                (state, action) => {// update state}
+
+
+        Folder Structure :- 
+            src/ features/ todo/ todoSlice.js                   -> inside this will have our reducers related to todo.
+            src/ features/ Navbar/ NavbarSlice.js
+
+
+
+
+    4. Passing reducers in store :- 
+        app/ store.js
+
+                            import todoReducer from "../features/todo/todoSlice.js"
+                            export const store = configureStore({
+                                reducer: todoReducer,
+                            });
+
+
+    5. Making Components :- 
+            Making new folder       Components                  Todo.jsx
+
+        Inside store.js, we define all the reducers, including the todos reducer.
+        To make the Redux store accessible throughout the application, we use the <Provider> component.
+
+    Provider Component:
+        The <Provider> component from react-redux makes the Redux store available to any nested components that need to access the store 
+        using hooks like useSelector and useDispatch.
+
+        App.jsx :- 
+                import {Provider} from "react-redux";
+                import { store } from './app/store';
+
+                function App() {
+                 return (
+                    <>
+                        <Provider store={store}>                   Passing store as prop, so that all components can access store to get info. 
+                            <Todo />
+                        </Provider>
+                    </>
+                  )
+                }
+
+
+        To access these Todos in Todo.jsx we need to use another Hook :-    useSelector
+
+        Hooks :- 
+            1. useSelector :- 
+                    Allows you to extract data or the state form the Redux store using selector function. (returns the data).
+
+            2. useDispatch :- 
+                    Allows you to send or dispatch an action to the redux store by giving the action as an argument to the dispatch variable.
+                            useDispatch(action object)
+                    Here we pass action to trigger action on an object for state change.
+                    
+                    
+        5. Accessing todos in Todo.jsx :- 
+
+                    import { useSelector } from "react-redux"
+                    export default function Todo() {
+                        const todos = useSelector((state) => state.todos);              // useSelector Hook we access data from Store using state variable
+                        console.log(todos);
+                        return(
+                            <div>
+                                <h3>Todo</h3>
+                            </div>
+                        )
+                    }
+
+
+        6. Add Todo :- 
+
+
+            
+                        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+*/

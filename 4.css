@@ -1,0 +1,122 @@
+/*
+
+Project     ->      Ludo-Game
+
+    
+Objects & state :-                                                                              LudoBoard.jsx
+        In state variables we can send Objects too.
+
+        LudoBoard.jsx :-
+                { blue: 0, yellow: 0, red: 0, green: 0 }            this is the object we pass to state variable
+   
+   NOTE :- 
+        When updating state that is an Object, you must copy the previous object first, then make changes.
+
+        This is because React expects a new object, not a modified old one, to detect changes and re-render the UI.
+        spread operator (...) to copy all the old values and then update the one you want.
+
+                setMoves((previousMove) => {
+                    return { ...previousMove, blue: previousMove.blue + 1 }
+                })
+
+NOTE :- for object we use                                       "spread" to access each element from the list
+
+
+
+
+
+Arrays & State :-                                                                                   LudoBoard.jsx
+        In state variable we can send Arrays too.
+
+
+
+Create a Todo :-                                                                                    TodoList.jsx
+
+Unique key for List items :- 
+        We are making the list of each element in Todo List <li> </li>   So each of them should have Unique Key.
+
+        So to provide Unique ID to each new List, will install new package              npm i uuid
+
+Deleting from array :-                                                                                          https://react.dev/learn/updating-arrays-in-state
+      NOTE :- To delete any element in Array we use                                     "filter" method
+              And if we want to render some element from array we use                   "map" method  
+
+
+Updating in Array :- 
+        There are 2 methods to do so :- 
+                1. Updating all elements in Array
+                        e.g. :- 
+                                let UpperCaseAll = () => {
+                                    setTasks((previousTasks) => {
+                                        previousTasks.map((todo) => {
+                                            return {
+                                                ...todo,
+                                                task: todo.task.toUpperCase(),
+                                            };
+                                        })
+                                   });
+                                };
+
+                2. Updating 1 element in Array
+                        e.g. :- 
+                                let upperCase = (id) => {
+                                    setTasks((previousValue) => {
+                                        previousValue.map((todo) => {
+                                             if(todo.id == id) {
+                                                return {
+                                                   ...todo,
+                                                   task: todo.task.toUpperCase(),
+                                                };
+                                                } else {
+                                                   return todo; 
+                                              }
+                                        })
+                                    });
+                                };
+
+
+
+Changing Todo List :- 
+        Implement "Done Task" feature to the todo.                                      H.W.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+*/
